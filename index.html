@@ -1,201 +1,257 @@
-<html>
-
-<head>
-    <title>Digital Asset Management System Information Technology</title>
-
-</head>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<!--Hope this works-->
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Digital Asset Management System Information Technology</title>
+    <link rel="stylesheet" href="myCSS.css">
+    <link rel="stylesheet" href="modalCSS.css">
+    <link rel="stylesheet" href="contentWorkflow.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
 </head>
 <body>
-  
-<div id="mySidenav" class="sidenav">
-  <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
-  <!--<button class="side" onclick="DAM()">Digital Asset Management System</button>
-  <button class = "side" onclick="contentWorkFlow()">Content WorkFlow</button>-->
-  <a href="#" id = "DAMLink" onclick="DAM()">DAM</a>
-  <a href="#" id = "ContentWorkFlowLink" onclick="contentWorkFlow()">Content Workflow</a>
-  <a href="#" id = "analyticsPageLink" onclick="analyticsPage()">Analytics Page</a>
-</div><!--
-<div class="sidebar">
-  <a href="#" onclick="toggleTab('DAM')">DAM</a>
-  <a href="#" onclick="toggleTab('contentWorkflow')">Content Workflow</a>
-</div>-->
-<div>
-  <span style="font-size:25px;cursor:pointer" onclick="openNav()">&#9776;</span>
-  <img style="cursor:pointer; bottom:0" onclick="openNav()" src = "Don't modify/DAM.png" width="100px">
-
-<!--<a href="user-guide.html">User Guide</a>-->
-<a href="pricing-plans.html" style="margin-left: 20px">Pricing Plans</a>
-<a href = "settings.html" style="margin-left: 20px">Settings</a>
-
-
-</div>
-</html> 
-
-<div class="DAM" id="DAM">
-  <!--<button id="openModalBtn">Open Modal</button>-->
-
-<div id="myModal" class="modal">
-  <div class="modal-content">
-    <span class="close">&times;</span>
-    <span id = "modalFileName"></span>
-    <canvas id="canvas" style = "display:none" width="400" height="200"></canvas>
-    <div style = "display: block">
-    <img id="modalImg" margin = "20px" src="" width="400" height="200">
-  </div>
-  <span id = "modalID" style="display:none"></span>
-  <div style="padding-top:20px; padding-bottom:20px">
-  <div style="display:inline-block">
-  <span style="display:block">Description:</span>
-    <textarea style="display:block" id="modalFileDesc" rows="4" cols="50" placeholder="File Description..."></textarea>
-  </div>
-  <div style="display:inline-block">
-    <span style="display:block" >Tags:</span>
-    <textarea style="display:block" id="modalTags" rows="4" cols="50" placeholder="Tags..."></textarea>
-    
-  </div>
-</div>
-  <button id = "saveChanges" style="display:block" class = "btn">Save Changes</button>
-    <!--<button id="closeModalBtn">Close</button>-->
-  </div>
-</div>
-    <div class="topnav">
-        <span class=createText>Sort By:</span>
-        <select name="Sort by" id="Sort">
-            <option value="File Name">File Name</option>
-            <option value="File Size">File Size</option>
-            <option value="Number of Tags">Number of Tags</option>
-            <!--<option value="Number of Tags (Descending)">Number of Tags (Descending)</option>-->
-            <option value="Date Created">Date Created</option>
-            <!--<option value="Date Created (Descending)">Date Created (Most recent first)</option>-->
-            
-        </select>
-        <!--<span class=createText>Order By:</span>-->
-        <select name="Order by" id="Order">
-          <option value="Ascending">Ascending</option>
-          <option value="Descending">Descending</option>
-        </select>
-        <span class=createText>Filter By:</span>
-        <select name="Filter by" id="Filter">
-            <option value="ALL Documents">ALL Documents</option>
-            <option value="Images">Images</option>
-            <option value="Videos">Videos</option>
-            <option value="Misc. Documents">Misc. Documents</option>
-        </select>
-        <span class = createText id="tagSearchText">Search by Tag:</span>
-        <div id="tagSearchContainer" style="display:inline">
-        <input type = "text" id = tagSearch class = contained>
-      </div>
-      <!--<button id="tagSearchButton">Append to Tag Search List</button>-->
-      <select name="tagOptions" id="tagOptions">
-        <option value="UNION">UNION</option>
-        <option value="INTERSECTION">INTERSECTION</option>
-      </select>
-      
-        <!--<input type="checkbox" id="withdraw" name="withdraw" value="True">
-        <label for="withdraw"> Include Videos?</label><br>-->
-    </div>
-<div class = creator>
-  <input style="margin-left: 5px" type="file" id="fileInput" accept="image/* video/*">
-  <span class = createText>File Description:</span>
-  <input type = "text" id = "fileDesc" class = contained>
-  <span class = createText>Tags:</span>
-  <div id="tagContainer">
-    <input type="text" id="tagInput" style="margin-right: 5px" placeholder="Enter tags...">
-  </div>
-  <!--<button id="tagAddButton">Add Tag</button>-->
-  <button id="uploadButton" style="margin-right: 10px">Upload To DAM</button>
-  <span style="margin-right: 5px">Enable auto-tagging? </span>
-  <div id="imageContainer"></div>
-  <label class="switch">
-    <input id = "autoTag" type="checkbox" checked="true">
-    <span class="slider round"></span>
-  </label>
-</div>
-    <div class = "quickCreate" id="quickCreate">
-      <span style="margin-left: 5px; margin-right: 5px">Quick Create: </span>
-      <input type="text" id="quickCreateText" style="margin-right: 5px">
-      <button id="quickCreateButton">Enter Prompt</button>
-    </div>
-        <div id = gamer class = DAM>
+    <div id="mySidenav" class="sidenav" aria-label="Primary navigation">
+        <div class="sidenav-header">
+            <p class="sidenav-eyebrow">Workspace</p>
+            <button type="button" class="closebtn" onclick="closeNav()" aria-label="Close navigation">&times;</button>
         </div>
-        <div id = toolbarwrapper class = toolbarwrapper>
-          <div class="toolbar">
-            <div class = "box">
-            Average Number of Tags: <span id="average">0</span>
-          </div>
-          <div class = "box">
-            Number of files of this type: <span id="numberOfDocuments">0</span>
-          </div>
-          <div class = "box">
-            File Storage Used <span id="storageUsed">0 Bytes</span>
-          </div>
-          <div class = "box">
-            Total Storage Capacity <span id="storageCapacity">64TB</span>
-          </div>
-            
-          </div>
+        <a href="#" id="DAMLink" onclick="DAM(); return false;">Digital asset library</a>
+        <a href="#" id="ContentWorkFlowLink" onclick="contentWorkFlow(); return false;">Content workflow</a>
+        <a href="#" id="analyticsPageLink" onclick="analyticsPage(); return false;">Analytics</a>
+    </div>
+
+    <header class="app-shell">
+        <div class="app-topbar">
+            <div class="brand-lockup">
+                <button type="button" id="menuToggle" class="menu-toggle" onclick="openNav()" aria-expanded="false" aria-label="Open navigation">
+                    &#9776;
+                </button>
+                <img class="app-logo" onclick="openNav()" src="Don't modify/DAM.png" alt="Digital Asset Management logo">
+                <div class="app-brand">
+                    <p class="app-eyebrow">Digital Asset Management</p>
+                    <h1>Keep creative assets organized and easy to action.</h1>
+                    <p class="app-subtitle">Upload content, enrich it with tags, and monitor your library from a cleaner workspace.</p>
+                </div>
+            </div>
+            <nav class="app-links" aria-label="Secondary navigation">
+                <a href="pricing-plans.html">Pricing Plans</a>
+                <a href="settings.html">Settings</a>
+            </nav>
         </div>
+    </header>
 
-</div>
-<div class = "analyticsPage" id = "analyticsPage" style="display:none">
-  <canvas id="myPieChart" width="300" height="300" style="display:inline-block"></canvas>
-  <canvas id="myPieChart2" width="300" height="300" style="display:inline-block"></canvas>
-  <!--<button id="pieChartButton"></button>-->
-</div>
-<div class = "contentWorkflow" id = "contentWorkflow" style="display:none">
-  <link rel="stylesheet" href="contentWorkflow.css">
-  <div class="container">
-    <h1>Content Workflow</h1>
-    <div id="tasks">
-      <input type="text" id="taskInput" placeholder="Add a new task">
-      <button onclick="addTask()">Add Task</button>
-    </div>
-    <ul id="taskList"></ul>
-  </div>
-  <div id="modal" class="modal">
-    <div class="modal-content">
-      <span class="close" onclick="closeModal()">&times;</span>
-      <input type="text" id="subtaskInput" placeholder="Add a subtask">
-      <ul id="subtaskList">
-        
-      </ul>
-      <button onclick="addSubtask()">Add Subtask</button>
-    </div>
-  </div>
+    <main class="app-layout">
+        <!-- Primary DAM workspace -->
+        <section class="DAM" id="DAM">
+            <div id="myModal" class="modal">
+                <div class="modal-content">
+                    <button type="button" class="close" aria-label="Close asset editor">&times;</button>
+                    <div class="modal-header">
+                        <p class="modal-eyebrow">Asset editor</p>
+                        <h2 id="modalFileName">Asset details</h2>
+                    </div>
+                    <canvas id="canvas" width="400" height="200"></canvas>
+                    <div class="modal-preview">
+                        <img id="modalImg" src="" alt="Selected asset preview">
+                    </div>
+                    <span id="modalID" class="visually-hidden"></span>
+                    <div class="modal-form-grid">
+                        <label class="modal-field">
+                            <span>Description</span>
+                            <textarea id="modalFileDesc" rows="4" placeholder="Add a helpful description for this asset."></textarea>
+                        </label>
+                        <label class="modal-field">
+                            <span>Tags</span>
+                            <textarea id="modalTags" rows="4" placeholder="Separate tags with commas."></textarea>
+                        </label>
+                    </div>
+                    <button id="saveChanges" type="button" class="btn">Save Changes</button>
+                </div>
+            </div>
 
-  <!--
-    <div class = topVis >
-        Lowest Grade:
-        <span class = topVis id="minGrade">0%</span>
-    </div>
-    <div class = topvis >
-        Median Grade:
-        <span class = topVis id="medianGrade">0%</span>
-    </div>
-    <div class = topvis>
-        Highest Grade:
-        <span class = topVis id="maxGrade">0%</span>
-    </div>
-    <div id = "thisChart"></div>-->
-    <!--<canvas id="myChart" style="width:100%;max-width:700px"></canvas>-->
-</div>
-        
-    </body>
-<link rel="stylesheet" href="myCSS.css">
-<link rel="stylesheet" href="modalCSS.css">
-<script
-src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js">
-</script>
-<!--<script src="myJavascript.js"></script>-->
-<script src="DataVariables.js"></script>
-<script src="navigation.js"></script>
-<script src="DAMJavaScript.js"></script>
-<script src="contentWorkflow.js"></script>
-<script src="analytics.js"></script>
+            <section class="panel panel-controls" aria-label="Search and filter assets">
+                <div class="panel-header">
+                    <div>
+                        <p class="panel-eyebrow">Asset controls</p>
+                        <h2>Search, sort, and narrow the library.</h2>
+                    </div>
+                    <p class="panel-copy">Use tags and filters to get to the right file faster.</p>
+                </div>
+                <div class="control-grid">
+                    <label class="control-group">
+                        <span class="createText">Sort By</span>
+                        <select name="Sort by" id="Sort">
+                            <option value="File Name">File Name</option>
+                            <option value="File Size">File Size</option>
+                            <option value="Number of Tags">Number of Tags</option>
+                            <option value="Date Created">Date Created</option>
+                        </select>
+                    </label>
+                    <label class="control-group">
+                        <span class="createText">Order</span>
+                        <select name="Order by" id="Order">
+                            <option value="Ascending">Ascending</option>
+                            <option value="Descending">Descending</option>
+                        </select>
+                    </label>
+                    <label class="control-group">
+                        <span class="createText">Filter By</span>
+                        <select name="Filter by" id="Filter">
+                            <option value="ALL Documents">ALL Documents</option>
+                            <option value="Images">Images</option>
+                            <option value="Videos">Videos</option>
+                            <option value="Misc. Documents">Misc. Documents</option>
+                        </select>
+                    </label>
+                    <label class="control-group">
+                        <span class="createText">Tag Match Mode</span>
+                        <select name="tagOptions" id="tagOptions">
+                            <option value="UNION">Match Any Tag</option>
+                            <option value="INTERSECTION">Match All Tags</option>
+                        </select>
+                    </label>
+                    <div class="control-group control-group-wide">
+                        <span class="createText" id="tagSearchText">Search by Tag</span>
+                        <div id="tagSearchContainer" class="tag-input-wrap">
+                            <div id="searchTagList" class="tag-list" aria-live="polite"></div>
+                            <input type="text" id="tagSearch" class="contained" placeholder="Press Enter to add a search tag">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel panel-actions">
+                <div class="creator">
+                    <div class="panel-header">
+                        <div>
+                            <p class="panel-eyebrow">Upload</p>
+                            <h2>Add assets to the DAM.</h2>
+                        </div>
+                        <p class="panel-copy">Provide context up front so files stay reusable later.</p>
+                    </div>
+                    <div class="form-grid">
+                        <label class="control-group">
+                            <span class="createText">Asset File</span>
+                            <input type="file" id="fileInput" accept="image/*,video/*">
+                        </label>
+                        <label class="control-group">
+                            <span class="createText">File Description</span>
+                            <input type="text" id="fileDesc" class="contained" placeholder="What should teammates know about this file?">
+                        </label>
+                        <div class="control-group control-group-wide">
+                            <span class="createText">Tags</span>
+                            <div id="tagContainer" class="tag-input-wrap">
+                                <div id="createTagList" class="tag-list" aria-live="polite"></div>
+                                <input type="text" id="tagInput" class="contained" placeholder="Press Enter to add a tag">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="upload-footer">
+                        <div class="toggle-group">
+                            <span>Enable auto-tagging</span>
+                            <label class="switch">
+                                <input id="autoTag" type="checkbox" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        <button id="uploadButton" type="button">Upload to DAM</button>
+                    </div>
+                    <div id="imageContainer" class="preview-panel" aria-live="polite"></div>
+                </div>
+
+                <div class="quickCreate" id="quickCreate">
+                    <div class="panel-header">
+                        <div>
+                            <p class="panel-eyebrow">Quick create</p>
+                            <h2>Generate a sample asset instantly.</h2>
+                        </div>
+                        <p class="panel-copy">Try prompts like <strong>doge</strong>, <strong>megamind</strong>, or <strong>megamind doom</strong>.</p>
+                    </div>
+                    <div class="quick-create-row">
+                        <input type="text" id="quickCreateText" class="contained" placeholder="Enter a prompt for a demo asset">
+                        <button id="quickCreateButton" type="button">Generate Sample</button>
+                    </div>
+                </div>
+            </section>
+
+            <p id="statusMessage" class="status-message status-info" role="status" aria-live="polite">
+                Upload an image or video, or use quick create to populate the workspace.
+            </p>
+
+            <div id="gamer" class="asset-grid" aria-live="polite"></div>
+
+            <div id="toolbarwrapper" class="toolbarwrapper">
+                <div class="toolbar">
+                    <div class="box">
+                        <span class="metric-label">Average tags per asset</span>
+                        <span id="average" class="metric-value">0</span>
+                    </div>
+                    <div class="box">
+                        <span class="metric-label">Visible assets</span>
+                        <span id="numberOfDocuments" class="metric-value">0</span>
+                    </div>
+                    <div class="box">
+                        <span class="metric-label">Filtered storage used</span>
+                        <span id="storageUsed" class="metric-value">0 Bytes</span>
+                    </div>
+                    <div class="box">
+                        <span class="metric-label">Total storage capacity</span>
+                        <span id="storageCapacity" class="metric-value">64TB</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="analyticsPage" id="analyticsPage" style="display:none">
+            <div class="app-section-header">
+                <p class="panel-eyebrow">Analytics</p>
+                <h2>Understand how the library is distributed.</h2>
+                <p class="panel-copy">These charts summarize the full collection by asset type and storage usage.</p>
+            </div>
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <canvas id="myPieChart"></canvas>
+                </div>
+                <div class="analytics-card">
+                    <canvas id="myPieChart2"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="contentWorkflow" id="contentWorkflow" style="display:none">
+            <div class="app-section-header">
+                <p class="panel-eyebrow">Workflow</p>
+                <h2>Track content tasks alongside the asset library.</h2>
+                <p class="panel-copy">Break work into subtasks so approvals and handoffs are easier to follow.</p>
+            </div>
+
+            <div class="container">
+                <div class="workflow-toolbar" id="tasks">
+                    <input type="text" id="taskInput" placeholder="Add a new task">
+                    <button type="button" onclick="addTask()">Add Task</button>
+                </div>
+                <ul id="taskList"></ul>
+            </div>
+
+            <div id="modal" class="modal">
+                <div class="modal-content workflow-modal">
+                    <button type="button" class="close" onclick="closeModal()" aria-label="Close subtask editor">&times;</button>
+                    <div class="modal-header">
+                        <p class="modal-eyebrow">Subtasks</p>
+                        <h2>Refine the selected task</h2>
+                    </div>
+                    <input type="text" id="subtaskInput" class="contained" placeholder="Add a subtask">
+                    <ul id="subtaskList"></ul>
+                    <button type="button" onclick="addSubtask()">Add Subtask</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="dataVariables.js"></script>
+    <script src="navigation.js"></script>
+    <script src="DAMJavaScript.js"></script>
+    <script src="contentWorkflow.js"></script>
+    <script src="analytics.js"></script>
+</body>
 </html>

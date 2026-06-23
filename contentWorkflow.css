@@ -1,53 +1,135 @@
-.container {
-    max-width: 600px;
-    margin: 0 auto;
-    padding: 20px;
-    background-color: #f0f8ff; /* Light blue background */
-  }
-  
-  ul {
-    list-style-type: none;
+.contentWorkflow .container {
+    padding: 1.5rem;
+}
+
+.workflow-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.workflow-toolbar input {
+    flex: 1 1 320px;
+}
+
+.contentWorkflow ul {
+    list-style: none;
+    margin: 0;
     padding: 0;
-  }
-  
-  li {
-    margin-bottom: 10px;
-  }
-  
-  /*button {
-    margin-top: 10px;
-  }*/
-  
-  /* Modal styles */
-  .modal {
-    display: none; /* Hidden by default */
-    position: fixed; /* Stay in place */
-    z-index: 1; /* Sit on top */
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
-  }
-  
-  .modal-content {
-    background-color: #fff; /* White background */
-    margin: 15% auto;
-    padding: 20px;
-    border: 1px solid #888;
-    width: 80%;
-  }
-  
-  .close {
-    color: #aaa;
-    float: right;
-    font-size: 28px;
-    font-weight: bold;
-  }
-  
-  .close:hover,
-  .close:focus {
-    color: black;
-    text-decoration: none;
-    cursor: pointer;
-  }
+}
+
+.workflow-task {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid #d6def2;
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(245, 248, 255, 0.98));
+}
+
+.workflow-task + .workflow-task {
+    margin-top: 0.9rem;
+}
+
+.workflow-task-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.workflow-task-title {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.workflow-task-meta {
+    margin: 0;
+    color: #5b6475;
+    font-size: 0.92rem;
+}
+
+.workflow-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.workflow-actions button {
+    min-width: 132px;
+}
+
+.workflow-actions .secondary-action {
+    background: #fff;
+    color: #14213d;
+    border: 1px solid #d6def2;
+}
+
+.workflow-subtask-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.workflow-subtask-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.45rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(54, 87, 255, 0.1);
+    color: #2137b8;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.workflow-empty {
+    padding: 1.2rem;
+    border: 1px dashed #d6def2;
+    border-radius: 18px;
+    color: #5b6475;
+    background: rgba(248, 250, 255, 0.82);
+}
+
+.workflow-modal {
+    max-width: 680px;
+}
+
+#subtaskList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 1rem 0 1.25rem;
+}
+
+.workflow-subtask-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 0.95rem;
+    border: 1px solid #d6def2;
+    border-radius: 14px;
+    background: #f8faff;
+}
+
+.workflow-subtask-row p {
+    margin: 0;
+}
+
+.workflow-subtask-row button {
+    min-width: 96px;
+}
+
+@media screen and (max-width: 760px) {
+    .contentWorkflow .container {
+        padding: 1.15rem;
+    }
+
+    .workflow-task-header,
+    .workflow-subtask-row {
+        align-items: flex-start;
+    }
+}

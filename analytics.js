@@ -1,9 +1,11 @@
+var chartColors = ["#3657ff", "#7c4dff", "#ff8a3d"];
+
 var data = {
     labels: ["Images", "Videos", "Misc"],
     datasets: [{
         data: [0, 0, 0],
-        backgroundColor: ["#FF6384", "#36A2EB", "#FFCE56"],
-        hoverBackgroundColor: ["#FF6384", "#36A2EB", "#FFCE56"]
+        backgroundColor: chartColors,
+        hoverBackgroundColor: chartColors
     }]
 };
 
@@ -11,117 +13,95 @@ var data2 = {
     labels: ["Images", "Videos", "Misc"],
     datasets: [{
         data: [0, 0, 0],
-        backgroundColor: ["#FF6384", "#36A2EB", "#FFCE56"],
-        hoverBackgroundColor: ["#FF6384", "#36A2EB", "#FFCE56"]
+        backgroundColor: chartColors,
+        hoverBackgroundColor: chartColors
     }]
 };
 
-function getCountArray(){
+function getCountArray() {
     var outputArray = [0, 0, 0];
-    for(var i = 0; i < assets.length; ++i){
-        if(assets[i].fileType.startsWith("image/")){
+
+    for (var i = 0; i < assets.length; ++i) {
+        if (assets[i].fileType.startsWith("image/")) {
             outputArray[0]++;
-        }else if(assets[i].fileType.startsWith("video/")){
+        } else if (assets[i].fileType.startsWith("video/")) {
             outputArray[1]++;
-        }else{
+        } else {
             outputArray[2]++;
         }
     }
+
     return outputArray;
 }
-function getStorageUsedArray(){
+
+function getStorageUsedArray() {
     var outputArray = [0, 0, 0];
-    for(var i = 0; i < assets.length; ++i){
-        if(assets[i].fileType.startsWith("image/")){
-            outputArray[0]+=assets[i].fileSize;
-        }else if(assets[i].fileType.startsWith("video/")){
-            outputArray[1]+=assets[i].fileSize;
-        }else{
-            outputArray[2]+=assets[i].fileSize;
+
+    for (var i = 0; i < assets.length; ++i) {
+        if (assets[i].fileType.startsWith("image/")) {
+            outputArray[0] += assets[i].fileSize;
+        } else if (assets[i].fileType.startsWith("video/")) {
+            outputArray[1] += assets[i].fileSize;
+        } else {
+            outputArray[2] += assets[i].fileSize;
         }
     }
+
     return outputArray;
 }
 
+function buildPieOptions(titleText) {
+    return {
+        responsive: true,
+        maintainAspectRatio: false,
+        title: {
+            display: true,
+            text: titleText,
+            fontSize: 18,
+            fontColor: "#14213d"
+        },
+        legend: {
+            position: "bottom"
+        },
+        tooltips: {
+            callbacks: {
+                label: function(tooltipItem, chartData) {
+                    var dataset = chartData.datasets[tooltipItem.datasetIndex];
+                    var total = dataset.data.reduce(function(previousValue, currentValue) {
+                        return previousValue + currentValue;
+                    }, 0);
+                    var currentValue = dataset.data[tooltipItem.index];
 
+                    if (total === 0) {
+                        return "0%";
+                    }
 
-// Configuration options
-var options = {
-    responsive: false,
-    maintaintAspectRatio: true,
-    width:300,
-    height:300,
-    title: {
-        display: true,
-        text: 'Total count by Asset type', // Specify the title text
-        fontSize: 18, // Adjust the font size if needed
-        fontColor: '#333' // Specify the font color
-    },
-    tooltips: {
-        callbacks: {
-            label: function(tooltipItem, data) {
-                var dataset = data.datasets[tooltipItem.datasetIndex];
-                var total = dataset.data.reduce(function(previousValue, currentValue, currentIndex, array) {
-                    return previousValue + currentValue;
-                });
-                var currentValue = dataset.data[tooltipItem.index];
-                var percentage = Math.round((currentValue / total) * 100);
-                return percentage + "%";
+                    var percentage = Math.round((currentValue / total) * 100);
+                    return percentage + "%";
+                }
             }
         }
-    }
-};
+    };
+}
 
-var options2 = {
-    responsive: false,
-    maintaintAspectRatio: true,
-    width:300,
-    height:300,
-    title: {
-        display: true,
-        text: 'Total Storage Used by Asset type', // Specify the title text
-        fontSize: 18, // Adjust the font size if needed
-        fontColor: '#333' // Specify the font color
-    },
-    tooltips: {
-        callbacks: {
-            label: function(tooltipItem, data) {
-                var dataset = data.datasets[tooltipItem.datasetIndex];
-                var total = dataset.data.reduce(function(previousValue, currentValue, currentIndex, array) {
-                    return previousValue + currentValue;
-                });
-                var currentValue = dataset.data[tooltipItem.index];
-                var percentage = Math.round((currentValue / total) * 100);
-                return percentage + "%";
-            }
-        }
-    }
-};
-
-// Get the context of the canvas element we want to select
-var ctx = document.getElementById("myPieChart").getContext("2d");
-var ctx2 = document.getElementById("myPieChart2").getContext("2d");
-// Create the pie chart
-var myPieChart = new Chart(ctx, {
-    type: 'pie',
+var myPieChart = new Chart(document.getElementById("myPieChart").getContext("2d"), {
+    type: "pie",
     data: data,
-    options: options
+    options: buildPieOptions("Total count by asset type")
 });
 
-var myPieChart2 = new Chart(ctx2, {
-    type: 'pie',
+var myPieChart2 = new Chart(document.getElementById("myPieChart2").getContext("2d"), {
+    type: "pie",
     data: data2,
-    options: options2
+    options: buildPieOptions("Total storage used by asset type")
 });
 
-function onValueChange(){
+function onValueChange() {
     myPieChart.data.datasets[0].data = getCountArray();
     myPieChart.update();
-    //console.log(getCountArray());
+
     myPieChart2.data.datasets[0].data = getStorageUsedArray();
     myPieChart2.update();
 }
 
-/*document.getElementById('pieChartButton').addEventListener('click', function(){
-    onValueChange();
-});*/
+onValueChange();
