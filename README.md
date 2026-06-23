@@ -10,6 +10,8 @@ This is a system that allows a user to upload, tag, and retrieve files easily.
 
 - The browser-safe entry points are `scripts/app.js`, `scripts/settingsPage.js`, `scripts/pricingPlansPage.js`, and `scripts/signinPage.js`.
 - Shared page styling lives in `styles/secondaryPages.css`.
+- The main dashboard now uses a tab strip for DAM, Content Workflow, and Analytics to keep each workspace focused and reduce vertical clutter.
+- Each tab is a separate workspace panel, and the active panel is shown while the others stay hidden.
 
 ## Maintenance Expectations
 

@@ -159,6 +159,53 @@ a {
     padding: 1.5rem 1.5rem 0;
 }
 
+.app-tabs-shell {
+    max-width: 1440px;
+    margin: 1rem auto 0;
+    padding: 0 1.5rem;
+}
+
+.app-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding: 0.8rem;
+    border: 1px solid rgba(214, 222, 242, 0.8);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: var(--shadow);
+}
+
+.app-tab {
+    min-height: 52px;
+    border: 1px solid transparent;
+    background: #f5f8ff;
+    color: var(--surface-strong);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+.app-tab.is-active {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff;
+    box-shadow: 0 12px 24px rgba(54, 87, 255, 0.22);
+}
+
+.app-tabs-copy {
+    margin: 0.75rem 0 0;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.tab-panel[hidden] {
+    display: none !important;
+}
+
+.tab-panel {
+    width: 100%;
+}
+
 .app-topbar {
     display: flex;
     flex-wrap: wrap;
@@ -236,7 +283,7 @@ a {
 
 .app-layout {
     max-width: 1440px;
-    margin: 0 auto;
+    margin: 1rem auto 0;
     padding: 1.5rem;
 }
 
@@ -245,7 +292,7 @@ section.DAM,
 .contentWorkflow {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 1.5rem;
 }
 
 .panel,
@@ -258,7 +305,7 @@ section.DAM,
 }
 
 .panel {
-    padding: 1.5rem;
+    padding: 1.75rem;
 }
 
 .panel-header,
@@ -268,6 +315,7 @@ section.DAM,
     align-items: flex-start;
     justify-content: space-between;
     gap: 1rem;
+    padding: 0.25rem 0 0;
 }
 
 .panel-header h2,
@@ -276,12 +324,17 @@ section.DAM,
     font-size: clamp(1.2rem, 1.4vw + 0.9rem, 1.75rem);
 }
 
+.app-section-header h2 {
+    font-size: clamp(1.8rem, 2.4vw + 1rem, 2.8rem);
+    line-height: 1.1;
+}
+
 .control-grid,
 .form-grid {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 1rem;
-    margin-top: 1.5rem;
+    margin-top: 1.25rem;
 }
 
 .control-group {
@@ -322,7 +375,7 @@ textarea {
 .panel-actions {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
-    gap: 1.25rem;
+    gap: 1.5rem;
 }
 
 .creator,
@@ -464,7 +517,7 @@ textarea {
 .asset-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1rem;
+    gap: 1.25rem;
 }
 
 .item {
@@ -616,7 +669,15 @@ textarea {
 .analytics-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1rem;
+    gap: 1.25rem;
+}
+
+.analytics-panel .analytics-grid {
+    margin-top: 1.25rem;
+}
+
+.workflow-panel #taskList {
+    margin-top: 1rem;
 }
 
 .analytics-card {
@@ -677,6 +738,10 @@ input:checked + .slider::before {
         grid-template-columns: 1fr;
     }
 
+    .app-tabs {
+        grid-template-columns: 1fr;
+    }
+
     .control-group,
     .control-group-wide {
         grid-column: span 6;
@@ -685,7 +750,8 @@ input:checked + .slider::before {
 
 @media screen and (max-width: 760px) {
     .app-shell,
-    .app-layout {
+    .app-layout,
+    .app-tabs-shell {
         padding: 1rem;
     }
 

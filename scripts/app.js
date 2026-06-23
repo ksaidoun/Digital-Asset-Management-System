@@ -266,11 +266,16 @@
 
     function setActiveView(activeViewId) {
         Object.keys(dom.views).forEach(function(viewId) {
-            dom.views[viewId].hidden = viewId !== activeViewId;
+            const isActive = viewId === activeViewId;
+            dom.views[viewId].hidden = !isActive;
+            dom.views[viewId].style.display = isActive ? "flex" : "none";
         });
 
         dom.navLinks.forEach(function(link) {
             link.classList.toggle("is-active", link.dataset.viewTarget === activeViewId);
+            if (link.getAttribute("role") === "tab") {
+                link.setAttribute("aria-selected", link.dataset.viewTarget === activeViewId ? "true" : "false");
+            }
         });
 
         closeNav();

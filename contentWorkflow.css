@@ -1,12 +1,8 @@
-.contentWorkflow .container {
-    padding: 1.5rem;
-}
-
 .workflow-toolbar {
     display: flex;
     flex-wrap: wrap;
     gap: 0.9rem;
-    margin-bottom: 1.5rem;
+    margin-top: 1.25rem;
 }
 
 .workflow-toolbar input {
@@ -124,10 +120,6 @@
 }
 
 @media screen and (max-width: 760px) {
-    .contentWorkflow .container {
-        padding: 1.15rem;
-    }
-
     .workflow-task-header,
     .workflow-subtask-row {
         align-items: flex-start;

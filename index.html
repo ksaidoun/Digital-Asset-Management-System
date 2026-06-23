@@ -40,9 +40,18 @@
         </div>
     </header>
 
+    <section class="app-tabs-shell" aria-label="Primary workspace tabs">
+        <div class="app-tabs" role="tablist" aria-label="Primary sections">
+            <button type="button" class="app-tab is-active" role="tab" data-view-target="DAM" aria-controls="DAM" aria-selected="true">DAM</button>
+            <button type="button" class="app-tab" role="tab" data-view-target="contentWorkflow" aria-controls="contentWorkflow" aria-selected="false">Content Workflow</button>
+            <button type="button" class="app-tab" role="tab" data-view-target="analyticsPage" aria-controls="analyticsPage" aria-selected="false">Analytics Page</button>
+        </div>
+        <p class="app-tabs-copy">Switch sections here to keep each workspace focused and easier to scan.</p>
+    </section>
+
     <main class="app-layout">
         <!-- Primary DAM workspace -->
-        <section class="DAM" id="DAM">
+        <section class="tab-panel DAM" id="DAM">
             <div id="myModal" class="modal">
                 <div class="modal-content">
                     <button type="button" id="assetModalCloseButton" class="close" aria-label="Close asset editor">&times;</button>
@@ -202,37 +211,42 @@
             </div>
         </section>
 
-        <section class="analyticsPage" id="analyticsPage" hidden>
-            <div class="app-section-header">
-                <p class="panel-eyebrow">Analytics</p>
-                <h2>Understand how the library is distributed.</h2>
-                <p class="panel-copy">These charts summarize the full collection by asset type and storage usage.</p>
-            </div>
-            <div class="analytics-grid">
-                <div class="analytics-card">
-                    <canvas id="myPieChart"></canvas>
+        <section class="tab-panel analyticsPage" id="analyticsPage" hidden>
+            <section class="panel panel-controls analytics-panel" aria-label="Analytics controls">
+                <div class="panel-header">
+                    <div>
+                        <p class="panel-eyebrow">Analytics controls</p>
+                        <h2>Review asset trends and storage usage.</h2>
+                    </div>
+                    <p class="panel-copy">These charts summarize the full collection by asset type and storage usage.</p>
                 </div>
-                <div class="analytics-card">
-                    <canvas id="myPieChart2"></canvas>
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <canvas id="myPieChart"></canvas>
+                    </div>
+                    <div class="analytics-card">
+                        <canvas id="myPieChart2"></canvas>
+                    </div>
                 </div>
-            </div>
+            </section>
         </section>
 
-        <section class="contentWorkflow" id="contentWorkflow" hidden>
-            <div class="app-section-header">
-                <p class="panel-eyebrow">Workflow</p>
-                <h2>Track content tasks alongside the asset library.</h2>
-                <p class="panel-copy">Break work into subtasks so approvals and handoffs are easier to follow.</p>
-            </div>
-
-            <div class="container">
+        <section class="tab-panel contentWorkflow" id="contentWorkflow" hidden>
+            <section class="panel panel-controls workflow-panel" aria-label="Workflow controls">
+                <div class="panel-header">
+                    <div>
+                        <p class="panel-eyebrow">Workflow controls</p>
+                        <h2>Create, organize, and track content tasks.</h2>
+                    </div>
+                    <p class="panel-copy">Break work into subtasks so approvals and handoffs are easier to follow.</p>
+                </div>
                 <div class="workflow-toolbar" id="tasks">
                     <label class="visually-hidden" for="taskInput">Add a new workflow task</label>
                     <input type="text" id="taskInput" placeholder="Add a new task">
                     <button type="button" id="addTaskButton">Add Task</button>
                 </div>
                 <ul id="taskList"></ul>
-            </div>
+            </section>
 
             <div id="modal" class="modal">
                 <div class="modal-content workflow-modal">
