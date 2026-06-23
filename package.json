@@ -1,0 +1,14 @@
+{
+  "name": "digital-asset-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Digital Asset Management System with SQLite persistence.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "sqlite3": "^5.1.7"
+  }
+}

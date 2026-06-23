@@ -1,4 +1,4 @@
-/* global Chart, CS449, CS490, megamind, megamindDoom, sonicThumbnail */
+/* global Chart */
 (function () {
     "use strict";
 
@@ -12,6 +12,10 @@
             contentWorkflow: document.getElementById("contentWorkflow"),
             analyticsPage: document.getElementById("analyticsPage")
         },
+        sortSelect: document.getElementById("Sort"),
+        orderSelect: document.getElementById("Order"),
+        filterSelect: document.getElementById("Filter"),
+        tagModeSelect: document.getElementById("tagOptions"),
         assetModal: document.getElementById("myModal"),
         assetModalCloseButton: document.getElementById("assetModalCloseButton"),
         assetModalFileName: document.getElementById("modalFileName"),
@@ -19,10 +23,8 @@
         assetModalTags: document.getElementById("modalTags"),
         assetModalId: document.getElementById("modalID"),
         assetModalSaveButton: document.getElementById("saveChanges"),
-        tagSearchContainer: document.getElementById("tagSearchContainer"),
         searchTagList: document.getElementById("searchTagList"),
         tagSearchInput: document.getElementById("tagSearch"),
-        tagContainer: document.getElementById("tagContainer"),
         createTagList: document.getElementById("createTagList"),
         tagInput: document.getElementById("tagInput"),
         fileInput: document.getElementById("fileInput"),
@@ -51,7 +53,7 @@
 
     const state = {
         assets: [],
-        nextAssetId: 0,
+        nextAssetId: 1,
         createTags: [],
         searchTags: []
     };
@@ -65,6 +67,76 @@
         count: null,
         storage: null
     };
+
+    const assetApi = {
+        // Centralizes HTTP error handling so all persistence failures are surfaced consistently to the user.
+        async request(path, options) {
+            const response = await fetch(path, options);
+            if (!response.ok) {
+                const errorText = await response.text();
+                throw new Error(errorText || ("HTTP " + response.status));
+            }
+
+            if (response.status === 204) {
+                return null;
+            }
+
+            return response.json();
+        },
+
+        async loadAssets() {
+            const payload = await this.request("/api/assets");
+            return Array.isArray(payload) ? payload.map(normalizeAssetFromApi) : [];
+        },
+
+        async createAsset(asset) {
+            const payload = await this.request("/api/assets", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    fileName: asset.fileName,
+                    previewSource: asset.previewSource,
+                    fileSize: asset.fileSize,
+                    fileDesc: asset.fileDesc,
+                    tags: asset.tags,
+                    createdOn: asset.createdOn.toISOString(),
+                    fileType: asset.fileType
+                })
+            });
+
+            return normalizeAssetFromApi(payload);
+        },
+
+        async updateAssetMetadata(assetId, fileDesc, tags) {
+            const payload = await this.request("/api/assets/" + assetId, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    fileDesc: fileDesc,
+                    tags: tags
+                })
+            });
+
+            return normalizeAssetFromApi(payload);
+        },
+
+        async deleteAsset(assetId) {
+            await this.request("/api/assets/" + assetId, { method: "DELETE" });
+        }
+    };
+
+    function normalizeAssetFromApi(asset) {
+        return {
+            id: Number(asset.id),
+            fileName: asset.fileName || "Untitled asset",
+            previewSource: asset.previewSource || "",
+            fileSize: Number(asset.fileSize) || 0,
+            fileDesc: asset.fileDesc || "",
+            tags: Array.isArray(asset.tags) ? asset.tags : splitTags(String(asset.tags || "")),
+            createdOn: asset.createdOn ? new Date(asset.createdOn) : new Date(),
+            fileType: asset.fileType || "application/octet-stream"
+        };
+    }
 
     function normalizeTag(value) {
         return value.trim();
@@ -272,9 +344,10 @@
         });
 
         dom.navLinks.forEach(function(link) {
-            link.classList.toggle("is-active", link.dataset.viewTarget === activeViewId);
+            const isActive = link.dataset.viewTarget === activeViewId;
+            link.classList.toggle("is-active", isActive);
             if (link.getAttribute("role") === "tab") {
-                link.setAttribute("aria-selected", link.dataset.viewTarget === activeViewId ? "true" : "false");
+                link.setAttribute("aria-selected", isActive ? "true" : "false");
             }
         });
 
@@ -358,7 +431,6 @@
     }
 
     function openAssetEditor(asset) {
-        // The modal preview stays image-based so local file usage never trips canvas CORS restrictions.
         dom.assetModalId.textContent = asset.id;
         dom.assetModalFileName.textContent = asset.fileName;
         dom.assetModalFileDesc.value = asset.fileDesc;
@@ -413,8 +485,7 @@
     }
 
     function createFallbackPreviewSource(file) {
-        const subtitle = formatStorage(file.size);
-        return createSvgPreview(getAssetTypeLabel(file.type), subtitle, "#98abee");
+        return createSvgPreview(getAssetTypeLabel(file.type), formatStorage(file.size), "#98abee");
     }
 
     function createQuickCreatePreviewSource(prompt) {
@@ -452,15 +523,15 @@
         }
 
         if (file.type.startsWith("video/")) {
-            return sonicThumbnail;
+            return createSvgPreview("Video", "Preview generated for upload", "#7c4dff");
         }
 
         if (file.name.includes("Social_Media")) {
-            return CS490;
+            return createSvgPreview("Social Media", "Document preview", "#3657ff");
         }
 
         if (file.name.includes("Group_Collab")) {
-            return CS449;
+            return createSvgPreview("Group Collab", "Document preview", "#3657ff");
         }
 
         return createFallbackPreviewSource(file);
@@ -478,24 +549,17 @@
         renderFilePreview(file, previewSource);
     }
 
-    function addUploadedAsset(file, previewSource) {
-        const asset = {
-            id: state.nextAssetId++,
-            fileName: file.name,
-            previewSource: previewSource,
-            fileSize: file.size,
-            fileDesc: dom.fileDescInput.value.trim(),
-            tags: state.createTags.slice(),
-            createdOn: new Date(),
-            fileType: file.type || "application/octet-stream"
-        };
+    function setNextAssetIdFromCollection() {
+        state.nextAssetId = state.assets.reduce(function(maxId, asset) {
+            return Math.max(maxId, asset.id);
+        }, 0) + 1;
+    }
 
-        if (dom.autoTagInput.checked) {
-            autoTag(asset);
-        }
-
-        state.assets.push(asset);
-        return asset;
+    async function persistNewAsset(asset) {
+        const created = await assetApi.createAsset(asset);
+        state.assets.push(created);
+        setNextAssetIdFromCollection();
+        return created;
     }
 
     async function handleUpload() {
@@ -506,22 +570,43 @@
             return;
         }
 
-        const previewSource = await getPreviewSourceForUpload(file);
-        const asset = addUploadedAsset(file, previewSource);
-        state.createTags = [];
-        clearCreateTagInput();
-        clearUploadForm();
-        renderCreateTags();
-        renderPreviewPlaceholder("Select another file to preview it before uploading.");
-        refreshAssetGrid();
-        showStatus("Uploaded " + asset.fileName + " to the DAM.", "success");
+        try {
+            const previewSource = await getPreviewSourceForUpload(file);
+            const asset = {
+                id: state.nextAssetId,
+                fileName: file.name,
+                previewSource: previewSource,
+                fileSize: file.size,
+                fileDesc: dom.fileDescInput.value.trim(),
+                tags: state.createTags.slice(),
+                createdOn: new Date(),
+                fileType: file.type || "application/octet-stream"
+            };
+
+            if (dom.autoTagInput.checked) {
+                autoTag(asset);
+            }
+
+            const savedAsset = await persistNewAsset(asset);
+            state.createTags = [];
+            clearCreateTagInput();
+            clearUploadForm();
+            renderCreateTags();
+            renderPreviewPlaceholder("Select another file to preview it before uploading.");
+            refreshAssetGrid();
+            showStatus("Uploaded " + savedAsset.fileName + " to the DAM.", "success");
+        } catch (error) {
+            showStatus("Could not save asset to SQLite. " + error.message, "error");
+        }
     }
 
-    function createQuickCreateAsset(prompt) {
+    async function handleQuickCreate() {
+        const prompt = dom.quickCreateInput.value;
         const previewSource = createQuickCreatePreviewSource(prompt);
 
         if (!previewSource) {
-            return null;
+            showStatus("No sample matches that prompt yet. Try doge, megamind, or megamind doom.", "error");
+            return;
         }
 
         const normalizedPrompt = prompt.trim().toLowerCase();
@@ -543,33 +628,24 @@
             tags = ["Megamind", "Peak", "Underrated"];
         }
 
-        const asset = {
-            id: state.nextAssetId++,
-            fileName: fileName,
-            previewSource: previewSource,
-            fileSize: 0,
-            fileDesc: fileDesc,
-            tags: tags,
-            createdOn: new Date(),
-            fileType: "image/png"
-        };
+        try {
+            const savedAsset = await persistNewAsset({
+                id: state.nextAssetId,
+                fileName: fileName,
+                previewSource: previewSource,
+                fileSize: 0,
+                fileDesc: fileDesc,
+                tags: tags,
+                createdOn: new Date(),
+                fileType: "image/png"
+            });
 
-        state.assets.push(asset);
-        return asset;
-    }
-
-    function handleQuickCreate() {
-        const prompt = dom.quickCreateInput.value;
-        const asset = createQuickCreateAsset(prompt);
-
-        if (!asset) {
-            showStatus("No sample matches that prompt yet. Try doge, megamind, or megamind doom.", "error");
-            return;
+            clearQuickCreateInput();
+            refreshAssetGrid();
+            showStatus("Generated sample asset " + savedAsset.fileName + ".", "success");
+        } catch (error) {
+            showStatus("Could not save quick-create asset to SQLite. " + error.message, "error");
         }
-
-        clearQuickCreateInput();
-        refreshAssetGrid();
-        showStatus("Generated sample asset " + asset.fileName + ".", "success");
     }
 
     function handleSearchTagSubmit() {
@@ -599,24 +675,8 @@
         renderCreateTags();
     }
 
-    function handleSaveAssetEdits() {
+    async function handleSaveAssetEdits() {
         const assetId = Number(dom.assetModalId.textContent);
-        const asset = state.assets.find(function(item) {
-            return item.id === assetId;
-        });
-
-        if (!asset) {
-            return;
-        }
-
-        asset.fileDesc = dom.assetModalFileDesc.value.trim();
-        asset.tags = splitTags(dom.assetModalTags.value);
-        closeAssetEditor();
-        refreshAssetGrid();
-        showStatus("Updated " + asset.fileName + ".", "success");
-    }
-
-    function handleDeleteAsset(assetId) {
         const assetIndex = state.assets.findIndex(function(item) {
             return item.id === assetId;
         });
@@ -625,9 +685,38 @@
             return;
         }
 
-        const removedAsset = state.assets.splice(assetIndex, 1)[0];
-        refreshAssetGrid();
-        showStatus("Removed " + removedAsset.fileName + " from the library.", "info");
+        const fileDesc = dom.assetModalFileDesc.value.trim();
+        const tags = splitTags(dom.assetModalTags.value);
+
+        try {
+            const updatedAsset = await assetApi.updateAssetMetadata(assetId, fileDesc, tags);
+            state.assets[assetIndex].fileDesc = updatedAsset.fileDesc;
+            state.assets[assetIndex].tags = updatedAsset.tags;
+            closeAssetEditor();
+            refreshAssetGrid();
+            showStatus("Updated " + updatedAsset.fileName + ".", "success");
+        } catch (error) {
+            showStatus("Could not update asset in SQLite. " + error.message, "error");
+        }
+    }
+
+    async function handleDeleteAsset(assetId) {
+        const assetIndex = state.assets.findIndex(function(item) {
+            return item.id === assetId;
+        });
+
+        if (assetIndex === -1) {
+            return;
+        }
+
+        try {
+            await assetApi.deleteAsset(assetId);
+            const removedAsset = state.assets.splice(assetIndex, 1)[0];
+            refreshAssetGrid();
+            showStatus("Removed " + removedAsset.fileName + " from the library.", "info");
+        } catch (error) {
+            showStatus("Could not delete asset from SQLite. " + error.message, "error");
+        }
     }
 
     function handleEditAsset(assetId) {
@@ -681,36 +770,6 @@
                 }
             }
         };
-    }
-
-    function initializeAnalytics() {
-        charts.count = new Chart(dom.chartCount.getContext("2d"), {
-            type: "pie",
-            data: {
-                labels: ["Images", "Videos", "Misc"],
-                datasets: [{
-                    data: [0, 0, 0],
-                    backgroundColor: ["#3657ff", "#7c4dff", "#ff8a3d"],
-                    hoverBackgroundColor: ["#3657ff", "#7c4dff", "#ff8a3d"]
-                }]
-            },
-            options: buildPieOptions("Total count by asset type")
-        });
-
-        charts.storage = new Chart(dom.chartStorage.getContext("2d"), {
-            type: "pie",
-            data: {
-                labels: ["Images", "Videos", "Misc"],
-                datasets: [{
-                    data: [0, 0, 0],
-                    backgroundColor: ["#3657ff", "#7c4dff", "#ff8a3d"],
-                    hoverBackgroundColor: ["#3657ff", "#7c4dff", "#ff8a3d"]
-                }]
-            },
-            options: buildPieOptions("Total storage used by asset type")
-        });
-
-        refreshAnalytics();
     }
 
     function renderTasks() {
@@ -845,7 +904,6 @@
             return;
         }
 
-        // New tasks appear first so the most recent work stays closest to the input.
         workflowState.tasks.unshift({
             id: Date.now(),
             text: taskText,
@@ -913,18 +971,13 @@
     }
 
     function refreshAssetGrid() {
-        const sortBy = document.getElementById("Sort").value;
-        const sortOrder = document.getElementById("Order").value;
-        const fileTypeFilter = document.getElementById("Filter").value;
-        const tagMatchMode = document.getElementById("tagOptions").value;
-
         const visibleAssets = sortAssets(
             state.assets.filter(function(asset) {
-                return matchesFileType(asset, fileTypeFilter)
-                    && matchesSearchTags(asset, state.searchTags, tagMatchMode);
+                return matchesFileType(asset, dom.filterSelect.value)
+                    && matchesSearchTags(asset, state.searchTags, dom.tagModeSelect.value);
             }),
-            sortBy,
-            sortOrder
+            dom.sortSelect.value,
+            dom.orderSelect.value
         );
 
         dom.assetGrid.innerHTML = "";
@@ -990,7 +1043,7 @@
                 editButton.type = "button";
                 editButton.textContent = "Edit Asset";
                 editButton.addEventListener("click", function() {
-                    openAssetEditor(asset);
+                    handleEditAsset(asset.id);
                 });
 
                 const deleteButton = document.createElement("button");
@@ -1013,10 +1066,6 @@
         dom.assetCountMetric.textContent = metrics.visibleAssets;
         dom.storageMetric.textContent = metrics.storageUsed;
         refreshAnalytics();
-    }
-
-    function onFilterChange() {
-        refreshAssetGrid();
     }
 
     function initializeNavigation() {
@@ -1053,10 +1102,10 @@
     }
 
     function initializeAssetEvents() {
-        document.getElementById("Sort").addEventListener("change", onFilterChange);
-        document.getElementById("Order").addEventListener("change", onFilterChange);
-        document.getElementById("Filter").addEventListener("change", onFilterChange);
-        document.getElementById("tagOptions").addEventListener("change", onFilterChange);
+        dom.sortSelect.addEventListener("change", refreshAssetGrid);
+        dom.orderSelect.addEventListener("change", refreshAssetGrid);
+        dom.filterSelect.addEventListener("change", refreshAssetGrid);
+        dom.tagModeSelect.addEventListener("change", refreshAssetGrid);
 
         dom.tagSearchInput.addEventListener("keydown", function(event) {
             if (event.key === "Enter") {
@@ -1098,7 +1147,9 @@
             }
         });
 
-        dom.assetModalSaveButton.addEventListener("click", handleSaveAssetEdits);
+        dom.assetModalSaveButton.addEventListener("click", function() {
+            handleSaveAssetEdits();
+        });
     }
 
     function initializeWorkflowEvents() {
@@ -1156,7 +1207,15 @@
         refreshAnalytics();
     }
 
-    function initialize() {
+    async function loadAssetsFromDatabase() {
+        const loadedAssets = await assetApi.loadAssets();
+        state.assets = loadedAssets;
+        setNextAssetIdFromCollection();
+        refreshAssetGrid();
+        showStatus("Loaded " + loadedAssets.length + " assets from SQLite.", "info");
+    }
+
+    async function initialize() {
         initializeNavigation();
         initializeAssetEvents();
         initializeWorkflowEvents();
@@ -1167,15 +1226,11 @@
         renderTasks();
         setActiveView("DAM");
 
-        // Expose compatibility helpers for any older inline wiring still in the repo.
-        window.DAM = function() { setActiveView("DAM"); };
-        window.contentWorkFlow = function() { setActiveView("contentWorkflow"); };
-        window.analyticsPage = function() { setActiveView("analyticsPage"); };
-        window.openNav = openNav;
-        window.closeNav = closeNav;
-        window.addTask = addTask;
-        window.addSubtask = addSubtask;
-        window.closeModal = closeTaskModal;
+        try {
+            await loadAssetsFromDatabase();
+        } catch (error) {
+            showStatus("Unable to load assets from SQLite. Start the API server and refresh. " + error.message, "error");
+        }
     }
 
     initialize();

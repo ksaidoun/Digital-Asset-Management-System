@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>Digital Asset Management System Information Technology</title>
-    <link rel="stylesheet" href="myCSS.css">
-    <link rel="stylesheet" href="modalCSS.css">
-    <link rel="stylesheet" href="contentWorkflow.css">
+    <link rel="stylesheet" href="myCSS.css"/>
+    <link rel="stylesheet" href="modalCSS.css"/>
+    <link rel="stylesheet" href="contentWorkflow.css"/>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
 </head>
 <body>
     <aside id="mySidenav" class="sidenav" aria-label="Primary navigation">
         <div class="sidenav-header">
             <p class="sidenav-eyebrow">Workspace</p>
-            <button type="button" id="sideNavCloseButton" class="closebtn" aria-label="Close navigation">&times;</button>
+            <button type="button" id="sideNavCloseButton" class="closebtn" aria-label="Close navigation"></button>
         </div>
         <a href="#" id="DAMLink" data-view-target="DAM">Digital asset library</a>
         <a href="#" id="ContentWorkFlowLink" data-view-target="contentWorkflow">Content workflow</a>
@@ -26,7 +26,7 @@
                 <button type="button" id="menuToggle" class="menu-toggle" aria-expanded="false" aria-label="Open navigation">
                     &#9776;
                 </button>
-                <img class="app-logo" src="Don't modify/DAM.png" alt="Digital Asset Management logo">
+                <img class="app-logo" src="Don%27t%20modify/DAM.png" alt="Digital Asset Management logo"/>
                 <div class="app-brand">
                     <p class="app-eyebrow">Digital Asset Management</p>
                     <h1>Keep creative assets organized and easy to action.</h1>
@@ -42,26 +42,26 @@
 
     <section class="app-tabs-shell" aria-label="Primary workspace tabs">
         <div class="app-tabs" role="tablist" aria-label="Primary sections">
-            <button type="button" class="app-tab is-active" role="tab" data-view-target="DAM" aria-controls="DAM" aria-selected="true">DAM</button>
-            <button type="button" class="app-tab" role="tab" data-view-target="contentWorkflow" aria-controls="contentWorkflow" aria-selected="false">Content Workflow</button>
-            <button type="button" class="app-tab" role="tab" data-view-target="analyticsPage" aria-controls="analyticsPage" aria-selected="false">Analytics Page</button>
+            <button type="button" id="damTab" class="app-tab is-active" role="tab" data-view-target="DAM" aria-controls="DAM" aria-selected="true">DAM</button>
+            <button type="button" id="contentWorkflowTab" class="app-tab" role="tab" data-view-target="contentWorkflow" aria-controls="contentWorkflow" aria-selected="false">Content Workflow</button>
+            <button type="button" id="analyticsPageTab" class="app-tab" role="tab" data-view-target="analyticsPage" aria-controls="analyticsPage" aria-selected="false">Analytics Page</button>
         </div>
         <p class="app-tabs-copy">Switch sections here to keep each workspace focused and easier to scan.</p>
     </section>
 
     <main class="app-layout">
         <!-- Primary DAM workspace -->
-        <section class="tab-panel DAM" id="DAM">
+        <section class="tab-panel DAM" id="DAM" role="tabpanel" aria-labelledby="damTab">
             <div id="myModal" class="modal">
                 <div class="modal-content">
-                    <button type="button" id="assetModalCloseButton" class="close" aria-label="Close asset editor">&times;</button>
+                    <button type="button" id="assetModalCloseButton" class="close" aria-label="Close asset editor"></button>
                     <div class="modal-header">
                         <p class="modal-eyebrow">Asset editor</p>
                         <h2 id="modalFileName">Asset details</h2>
                     </div>
                     <canvas id="canvas" width="400" height="200"></canvas>
                     <div class="modal-preview">
-                        <img id="modalImg" src="" alt="Selected asset preview">
+                        <img id="modalImg" src="" alt="Selected asset preview"/>
                     </div>
                     <span id="modalID" class="visually-hidden"></span>
                     <div class="modal-form-grid">
@@ -89,7 +89,7 @@
                 <div class="control-grid">
                     <label class="control-group">
                         <span class="createText">Sort By</span>
-                        <select name="Sort by" id="Sort">
+                        <select name="sortBy" id="Sort">
                             <option value="File Name">File Name</option>
                             <option value="File Size">File Size</option>
                             <option value="Number of Tags">Number of Tags</option>
@@ -98,14 +98,14 @@
                     </label>
                     <label class="control-group">
                         <span class="createText">Order</span>
-                        <select name="Order by" id="Order">
+                        <select name="orderBy" id="Order">
                             <option value="Ascending">Ascending</option>
                             <option value="Descending">Descending</option>
                         </select>
                     </label>
                     <label class="control-group">
                         <span class="createText">Filter By</span>
-                        <select name="Filter by" id="Filter">
+                        <select name="filterBy" id="Filter">
                             <option value="ALL Documents">ALL Documents</option>
                             <option value="Images">Images</option>
                             <option value="Videos">Videos</option>
@@ -123,7 +123,7 @@
                         <span class="createText" id="tagSearchText">Search by Tag</span>
                         <div id="tagSearchContainer" class="tag-input-wrap">
                             <div id="searchTagList" class="tag-list" aria-live="polite"></div>
-                            <input type="text" id="tagSearch" class="contained" placeholder="Press Enter to add a search tag">
+                            <input type="text" id="tagSearch" class="contained" placeholder="Press Enter to add a search tag"/>
                         </div>
                     </div>
                 </div>
@@ -141,17 +141,17 @@
                     <div class="form-grid">
                         <label class="control-group">
                             <span class="createText">Asset File</span>
-                            <input type="file" id="fileInput" accept="image/*,video/*">
+                            <input type="file" id="fileInput" accept="image/*,video/*"/>
                         </label>
                         <label class="control-group">
                             <span class="createText">File Description</span>
-                            <input type="text" id="fileDesc" class="contained" placeholder="What should teammates know about this file?">
+                            <input type="text" id="fileDesc" class="contained" placeholder="What should teammates know about this file?"/>
                         </label>
                         <div class="control-group control-group-wide">
                             <span class="createText">Tags</span>
                             <div id="tagContainer" class="tag-input-wrap">
                                 <div id="createTagList" class="tag-list" aria-live="polite"></div>
-                                <input type="text" id="tagInput" class="contained" placeholder="Press Enter to add a tag">
+                                <input type="text" id="tagInput" class="contained" placeholder="Press Enter to add a tag"/>
                             </div>
                         </div>
                     </div>
@@ -159,7 +159,7 @@
                         <div class="toggle-group">
                             <span>Enable auto-tagging</span>
                             <label class="switch">
-                                <input id="autoTag" type="checkbox" checked>
+                                <input id="autoTag" type="checkbox" checked="true"/>
                                 <span class="slider round"></span>
                             </label>
                         </div>
@@ -177,7 +177,7 @@
                         <p class="panel-copy">Try prompts like <strong>doge</strong>, <strong>megamind</strong>, or <strong>megamind doom</strong>.</p>
                     </div>
                     <div class="quick-create-row">
-                        <input type="text" id="quickCreateText" class="contained" placeholder="Enter a prompt for a demo asset">
+                        <input type="text" id="quickCreateText" class="contained" placeholder="Enter a prompt for a demo asset"/>
                         <button id="quickCreateButton" type="button">Generate Sample</button>
                     </div>
                 </div>
@@ -211,7 +211,7 @@
             </div>
         </section>
 
-        <section class="tab-panel analyticsPage" id="analyticsPage" hidden>
+        <section class="tab-panel analyticsPage" id="analyticsPage" role="tabpanel" aria-labelledby="analyticsPageTab" hidden="true">
             <section class="panel panel-controls analytics-panel" aria-label="Analytics controls">
                 <div class="panel-header">
                     <div>
@@ -231,7 +231,7 @@
             </section>
         </section>
 
-        <section class="tab-panel contentWorkflow" id="contentWorkflow" hidden>
+        <section class="tab-panel contentWorkflow" id="contentWorkflow" role="tabpanel" aria-labelledby="contentWorkflowTab" hidden="true">
             <section class="panel panel-controls workflow-panel" aria-label="Workflow controls">
                 <div class="panel-header">
                     <div>
@@ -242,7 +242,7 @@
                 </div>
                 <div class="workflow-toolbar" id="tasks">
                     <label class="visually-hidden" for="taskInput">Add a new workflow task</label>
-                    <input type="text" id="taskInput" placeholder="Add a new task">
+                    <input type="text" id="taskInput" placeholder="Add a new task"/>
                     <button type="button" id="addTaskButton">Add Task</button>
                 </div>
                 <ul id="taskList"></ul>
@@ -250,13 +250,13 @@
 
             <div id="modal" class="modal">
                 <div class="modal-content workflow-modal">
-                    <button type="button" id="workflowModalCloseButton" class="close" aria-label="Close subtask editor">&times;</button>
+                    <button type="button" id="workflowModalCloseButton" class="close" aria-label="Close subtask editor"></button>
                     <div class="modal-header">
                         <p class="modal-eyebrow">Subtasks</p>
                         <h2>Refine the selected task</h2>
                     </div>
                     <label class="visually-hidden" for="subtaskInput">Add a subtask</label>
-                    <input type="text" id="subtaskInput" class="contained" placeholder="Add a subtask">
+                    <input type="text" id="subtaskInput" class="contained" placeholder="Add a subtask"/>
                     <ul id="subtaskList"></ul>
                     <button type="button" id="addSubtaskButton">Add Subtask</button>
                 </div>
