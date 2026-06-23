@@ -1,0 +1,243 @@
+:root {
+    --page-bg: linear-gradient(180deg, #f8faff 0%, #eef3fb 100%);
+    --page-surface: rgba(255, 255, 255, 0.95);
+    --page-border: #d6def2;
+    --page-text: #1f2937;
+    --page-muted: #5b6475;
+    --page-primary: #3657ff;
+    --page-primary-dark: #2137b8;
+    --page-success-bg: #eaf8ef;
+    --page-success-text: #166534;
+    --page-error-bg: #fdecec;
+    --page-error-text: #b42318;
+    --page-shadow: 0 18px 40px rgba(19, 34, 71, 0.14);
+    --page-radius-lg: 24px;
+    --page-radius-md: 16px;
+    --page-radius-sm: 12px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body.utility-page {
+    margin: 0;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--page-text);
+    background: var(--page-bg);
+}
+
+.page-shell {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.page-header h1,
+.page-header h2,
+.page-card h2 {
+    margin: 0;
+}
+
+.page-header p,
+.page-card p {
+    margin: 0.5rem 0 0;
+    color: var(--page-muted);
+    line-height: 1.6;
+}
+
+.page-back-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--page-border);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--page-text);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.page-card {
+    padding: 1.5rem;
+    border: 1px solid var(--page-border);
+    border-radius: var(--page-radius-lg);
+    background: var(--page-surface);
+    box-shadow: var(--page-shadow);
+}
+
+.page-form,
+.page-form-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.page-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.field-group label,
+.checkbox-group span {
+    font-weight: 600;
+    color: var(--page-muted);
+}
+
+.field-group input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.8rem 0.95rem;
+    border: 1px solid var(--page-border);
+    border-radius: var(--page-radius-sm);
+    background: #fff;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--page-border);
+    border-radius: var(--page-radius-sm);
+    background: #fff;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.primary-button,
+.secondary-button {
+    border: 0;
+    border-radius: var(--page-radius-sm);
+    padding: 0.85rem 1.2rem;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.primary-button {
+    background: linear-gradient(135deg, var(--page-primary), #6c7ff7);
+    color: #fff;
+}
+
+.secondary-button {
+    border: 1px solid var(--page-border);
+    background: #fff;
+    color: var(--page-text);
+}
+
+.message-banner {
+    margin-top: 1rem;
+    padding: 0.95rem 1rem;
+    border-radius: var(--page-radius-md);
+    font-weight: 600;
+}
+
+.message-banner.is-hidden,
+.is-hidden {
+    display: none;
+}
+
+.message-banner.success {
+    background: var(--page-success-bg);
+    color: var(--page-success-text);
+}
+
+.message-banner.error {
+    background: var(--page-error-bg);
+    color: var(--page-error-text);
+}
+
+.plan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+}
+
+.plan-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+    width: 100%;
+    padding: 1.4rem;
+    border: 1px solid var(--page-border);
+    border-radius: var(--page-radius-lg);
+    background: #fff;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.plan-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(54, 87, 255, 0.4);
+    box-shadow: 0 16px 30px rgba(19, 34, 71, 0.12);
+}
+
+.plan-card h2,
+.plan-card h3,
+.plan-card p {
+    margin: 0;
+}
+
+.page-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    padding: 1rem;
+    background: rgba(15, 23, 42, 0.55);
+}
+
+.page-modal.is-open {
+    display: block;
+}
+
+.page-modal-content {
+    max-width: 640px;
+    margin: 5vh auto;
+    padding: 1.5rem;
+    border: 1px solid var(--page-border);
+    border-radius: var(--page-radius-lg);
+    background: #fff;
+    box-shadow: var(--page-shadow);
+}
+
+.modal-close-button {
+    float: right;
+    border: 0;
+    background: transparent;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+.stack-list {
+    display: grid;
+    gap: 0.85rem;
+}
+
+@media screen and (max-width: 760px) {
+    .page-form-grid {
+        grid-template-columns: 1fr;
+    }
+}

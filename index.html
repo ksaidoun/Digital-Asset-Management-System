@@ -10,23 +10,23 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
 </head>
 <body>
-    <div id="mySidenav" class="sidenav" aria-label="Primary navigation">
+    <aside id="mySidenav" class="sidenav" aria-label="Primary navigation">
         <div class="sidenav-header">
             <p class="sidenav-eyebrow">Workspace</p>
-            <button type="button" class="closebtn" onclick="closeNav()" aria-label="Close navigation">&times;</button>
+            <button type="button" id="sideNavCloseButton" class="closebtn" aria-label="Close navigation">&times;</button>
         </div>
-        <a href="#" id="DAMLink" onclick="DAM(); return false;">Digital asset library</a>
-        <a href="#" id="ContentWorkFlowLink" onclick="contentWorkFlow(); return false;">Content workflow</a>
-        <a href="#" id="analyticsPageLink" onclick="analyticsPage(); return false;">Analytics</a>
-    </div>
+        <a href="#" id="DAMLink" data-view-target="DAM">Digital asset library</a>
+        <a href="#" id="ContentWorkFlowLink" data-view-target="contentWorkflow">Content workflow</a>
+        <a href="#" id="analyticsPageLink" data-view-target="analyticsPage">Analytics</a>
+    </aside>
 
     <header class="app-shell">
         <div class="app-topbar">
             <div class="brand-lockup">
-                <button type="button" id="menuToggle" class="menu-toggle" onclick="openNav()" aria-expanded="false" aria-label="Open navigation">
+                <button type="button" id="menuToggle" class="menu-toggle" aria-expanded="false" aria-label="Open navigation">
                     &#9776;
                 </button>
-                <img class="app-logo" onclick="openNav()" src="Don't modify/DAM.png" alt="Digital Asset Management logo">
+                <img class="app-logo" src="Don't modify/DAM.png" alt="Digital Asset Management logo">
                 <div class="app-brand">
                     <p class="app-eyebrow">Digital Asset Management</p>
                     <h1>Keep creative assets organized and easy to action.</h1>
@@ -45,7 +45,7 @@
         <section class="DAM" id="DAM">
             <div id="myModal" class="modal">
                 <div class="modal-content">
-                    <button type="button" class="close" aria-label="Close asset editor">&times;</button>
+                    <button type="button" id="assetModalCloseButton" class="close" aria-label="Close asset editor">&times;</button>
                     <div class="modal-header">
                         <p class="modal-eyebrow">Asset editor</p>
                         <h2 id="modalFileName">Asset details</h2>
@@ -202,7 +202,7 @@
             </div>
         </section>
 
-        <section class="analyticsPage" id="analyticsPage" style="display:none">
+        <section class="analyticsPage" id="analyticsPage" hidden>
             <div class="app-section-header">
                 <p class="panel-eyebrow">Analytics</p>
                 <h2>Understand how the library is distributed.</h2>
@@ -218,7 +218,7 @@
             </div>
         </section>
 
-        <section class="contentWorkflow" id="contentWorkflow" style="display:none">
+        <section class="contentWorkflow" id="contentWorkflow" hidden>
             <div class="app-section-header">
                 <p class="panel-eyebrow">Workflow</p>
                 <h2>Track content tasks alongside the asset library.</h2>
@@ -227,31 +227,30 @@
 
             <div class="container">
                 <div class="workflow-toolbar" id="tasks">
+                    <label class="visually-hidden" for="taskInput">Add a new workflow task</label>
                     <input type="text" id="taskInput" placeholder="Add a new task">
-                    <button type="button" onclick="addTask()">Add Task</button>
+                    <button type="button" id="addTaskButton">Add Task</button>
                 </div>
                 <ul id="taskList"></ul>
             </div>
 
             <div id="modal" class="modal">
                 <div class="modal-content workflow-modal">
-                    <button type="button" class="close" onclick="closeModal()" aria-label="Close subtask editor">&times;</button>
+                    <button type="button" id="workflowModalCloseButton" class="close" aria-label="Close subtask editor">&times;</button>
                     <div class="modal-header">
                         <p class="modal-eyebrow">Subtasks</p>
                         <h2>Refine the selected task</h2>
                     </div>
+                    <label class="visually-hidden" for="subtaskInput">Add a subtask</label>
                     <input type="text" id="subtaskInput" class="contained" placeholder="Add a subtask">
                     <ul id="subtaskList"></ul>
-                    <button type="button" onclick="addSubtask()">Add Subtask</button>
+                    <button type="button" id="addSubtaskButton">Add Subtask</button>
                 </div>
             </div>
         </section>
     </main>
 
     <script src="dataVariables.js"></script>
-    <script src="navigation.js"></script>
-    <script src="DAMJavaScript.js"></script>
-    <script src="contentWorkflow.js"></script>
-    <script src="analytics.js"></script>
+    <script src="scripts/app.js"></script>
 </body>
 </html>
